@@ -1,503 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Application Tracker</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-
-<body class="bg-white text-gray-800">
-
-    <div class="max-w-5xl mx-auto p-4 md:p-8">
-
-        <!-- Header -->
-        <header class="mb-8">
-            <h1 class="text-2xl md:text-3xl font-semibold text-gray-900">Job Application Tracker</h1>
-            <p class="text-sm text-gray-500 mt-1">Keep track of every application in one place.</p>
-        </header>
-
-        <!-- Status Dashboard -->
-        <div id="statusDashboard" class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
-            <!-- filled by JS -->
+<!doctype html>
+<html data-theme="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F8FA" />
+    <title>Job Tracker · Applications</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="wrap">
+      <strong class="brand" data-icon="case">Job Tracker</strong>
+      <button id="sample" hidden title="Exit sample data" aria-label="Exit sample data">
+        Sample data
+      </button>
+      <nav aria-label="Tracker">
+        <button id="applications" data-icon="layers">Applications</button>
+        <button id="follow" data-icon="calendar">Follow-ups<span id="due"></span></button>
+        <button id="mobileData" data-icon="person">My data</button>
+      </nav>
+      <button id="data" data-icon="person">My data</button>
+    </header>
+    <main class="wrap">
+      <p class="alert alert-soft" id="warning" role="alert" hidden></p>
+      <div class="heading">
+        <div>
+          <h1>Applications</h1>
+          <time id="today"></time>
         </div>
-
-        <!-- FORM -->
-        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 md:p-6 mb-8">
-
-            <h2 class="text-base font-semibold text-gray-900 mb-4">Add application</h2>
-
-            <div class="grid gap-4 md:grid-cols-2">
-
-                <div>
-                    <label for="company" class="block text-xs font-medium text-gray-500 mb-1">Company</label>
-                    <input id="company" type="text" placeholder="e.g. Acme Inc."
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="jobTitle" class="block text-xs font-medium text-gray-500 mb-1">Job Title</label>
-                    <input id="jobTitle" type="text" placeholder="e.g. Frontend Developer"
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="status" class="block text-xs font-medium text-gray-500 mb-1">Status</label>
-                    <select id="status"
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option>Applied</option>
-                        <option>Interview</option>
-                        <option>Exam</option>
-                        <option>Offer</option>
-                        <option>Rejected</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="remarks" class="block text-xs font-medium text-gray-500 mb-1">Remarks</label>
-                    <input id="remarks" type="text" placeholder="e.g. Referred by a friend"
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="dateApplied" class="block text-xs font-medium text-gray-500 mb-1">Date Applied</label>
-                    <input id="dateApplied" type="date"
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="expectedSalary" class="block text-xs font-medium text-gray-500 mb-1">Expected Salary</label>
-                    <input id="expectedSalary" type="number" min="0" step="any" placeholder="e.g. 75000"
-                        class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                </div>
-
-            </div>
-
-            <div class="mt-4">
-                <label for="notes" class="block text-xs font-medium text-gray-500 mb-1">Notes / Comments</label>
-                <textarea id="notes" rows="3" placeholder="Anything worth remembering about this application..."
-                    class="border border-gray-200 rounded-lg p-2.5 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
-            </div>
-
-            <button onclick="saveJob()"
-                class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg mt-5 transition-colors">
-                Save application
-            </button>
-
+        <button class="btn btn-primary" id="add" data-icon="plus">Add application</button>
+      </div>
+      <section id="summary"></section>
+      <div class="tools">
+        <label class="input" id="searchBox"
+          ><span data-icon="search"></span>
+          <input
+            type="search"
+            id="search"
+            aria-label="Search applications"
+            placeholder="Search employer or role"
+          />
+        </label>
+        <label class="picker"
+          ><span id="filterText"></span><span data-icon="down"></span>
+          <select id="filter" aria-label="Filter applications"></select>
+        </label>
+        <label class="picker order"
+          ><span data-icon="sort"></span><span id="sortText"></span>
+          <select id="sort" aria-label="Sort applications"></select>
+        </label>
+      </div>
+      <section aria-label="Results">
+        <div id="list"></div>
+        <div id="empty" class="card" hidden>
+          <span data-icon="case"></span>
+          <h2></h2>
+          <p></p>
+          <button class="btn btn-primary btn-soft" id="emptyAction"></button>
         </div>
-
-        <!-- Desktop Table -->
-        <div class="hidden md:block bg-white border border-gray-200 rounded-xl shadow-sm overflow-x-auto">
-
-            <table class="min-w-full text-sm">
-
-                <thead class="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                        <th class="p-3 text-left font-medium text-gray-500">Company</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Job Title</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Status</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Date Applied</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Expected Salary</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Remarks</th>
-                        <th class="p-3 text-left font-medium text-gray-500">Notes</th>
-                        <th class="p-3 text-center font-medium text-gray-500">Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tableBody"></tbody>
-
-            </table>
-
+        <footer id="count" aria-live="polite"></footer>
+      </section>
+    </main>
+    <dialog class="modal modal-bottom sm:modal-middle" id="editor" aria-labelledby="editTitle">
+      <form class="modal-box" id="form">
+        <div class="dialogHead">
+          <h2 id="editTitle"></h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-circle"
+            data-close
+            data-icon="close"
+            aria-label="Close"
+          ></button>
         </div>
-
-        <!-- Mobile Cards -->
-        <div id="mobileCards" class="md:hidden space-y-3">
+        <div class="fieldset fields">
+          <label
+            >Company *<input
+              class="input"
+              name="company"
+              required
+              pattern=".*\S.*"
+              placeholder="Employer name"
+          /></label>
+          <label
+            >Job title *<input
+              class="input"
+              name="jobTitle"
+              required
+              pattern=".*\S.*"
+              placeholder="Role"
+          /></label>
+          <label>Status<select class="select" name="status"></select></label>
+          <label>Date applied<input class="input" type="date" name="dateApplied" /></label>
+          <label>Follow-up date<input class="input" type="date" name="next" /></label>
+          <label>Next step<input class="input" name="task" placeholder="Email the recruiter" /></label>
+          <label>Contact<input class="input" name="contact" placeholder="Name or email" /></label>
+          <label
+            >Job link<input
+              class="input"
+              name="url"
+              type="url"
+              pattern="https?://.+"
+              placeholder="https://"
+          /></label>
+          <label
+            >Expected salary<input class="input" name="expectedSalary" type="number" step="any" min="0"
+          /></label>
+          <label>Remarks<input class="input" name="remarks" placeholder="Source or referral" /></label>
+          <label class="wide"
+            >Notes<textarea
+              class="textarea"
+              name="notes"
+              rows="3"
+              placeholder="Documents sent, responses, interview details…"
+            ></textarea>
+          </label>
+          <div class="wide" id="history"></div>
         </div>
-
-        <!-- Empty state -->
-        <div id="emptyState" class="hidden text-center py-16 border border-dashed border-gray-200 rounded-xl mt-4">
-            <p class="text-gray-400 text-sm">No applications yet. Add your first one above.</p>
+        <div class="modal-action actions">
+          <button type="button" class="btn btn-ghost btn-error" id="remove">Delete</button
+          ><button type="button" class="btn" data-close>Cancel</button
+          ><button class="btn btn-primary primary">Save application</button>
         </div>
-
+      </form>
+    </dialog>
+    <dialog class="modal modal-bottom sm:modal-middle" id="options" aria-labelledby="optionTitle">
+      <div class="modal-box">
+        <div class="dialogHead">
+          <h2 id="optionTitle"></h2>
+          <button
+            class="btn btn-ghost btn-circle"
+            data-close
+            data-icon="close"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div id="contents"></div>
+      </div>
+    </dialog>
+    <input type="file" id="file" accept=".json" hidden />
+    <dialog class="modal" id="notice" aria-labelledby="noticeTitle" aria-describedby="noticeText">
+      <form class="modal-box p-6" method="dialog">
+        <h2 id="noticeTitle"></h2>
+        <p id="noticeText" class="mt-3 wrap-anywhere"></p>
+        <div class="modal-action">
+          <button class="btn" value="cancel" autofocus>Cancel</button>
+          <button class="btn btn-error" value="confirm"></button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast toast-center" role="status">
+      <div class="alert alert-neutral" id="toast" hidden></div>
     </div>
-
-    <script>
-
-        let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
-
-        let editIndex = null;
-
-        const STATUSES = ["Applied", "Interview", "Exam", "Offer", "Rejected"];
-
-        // Simple stroke icons per status (24x24 viewbox, currentColor)
-        const ICONS = {
-            Applied: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>`,
-            Interview: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
-            Exam: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-            Offer: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>`,
-            Rejected: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>`
-        };
-
-
-        //============================
-        // Save
-        //============================
-
-        function saveJob() {
-
-            const company = document.getElementById("company").value;
-            const jobTitle = document.getElementById("jobTitle").value;
-            const status = document.getElementById("status").value;
-            const remarks = document.getElementById("remarks").value;
-            const dateApplied = document.getElementById("dateApplied").value;
-            const expectedSalary = document.getElementById("expectedSalary").value;
-            const notes = document.getElementById("notes").value;
-
-            if (company === "" || jobTitle === "") {
-
-                alert("Company and Job Title are required.");
-                return;
-
-            }
-
-            const job = {
-
-                company,
-                jobTitle,
-                status,
-                remarks,
-                dateApplied,
-                expectedSalary,
-                notes
-
-            };
-
-            if (editIndex === null) {
-
-                jobs.push(job);
-
-            } else {
-
-                jobs[editIndex] = job;
-                editIndex = null;
-
-            }
-
-            saveLocalStorage();
-
-            clearForm();
-
-            render();
-
-        }
-
-
-        //============================
-        // Render All
-        //============================
-
-        function render() {
-
-            const tbody = document.getElementById("tableBody");
-            const mobileCards = document.getElementById("mobileCards");
-            const emptyState = document.getElementById("emptyState");
-
-            tbody.innerHTML = "";
-            mobileCards.innerHTML = "";
-
-            if (jobs.length === 0) {
-                emptyState.classList.remove("hidden");
-            } else {
-                emptyState.classList.add("hidden");
-            }
-
-            jobs.forEach((job, index) => {
-
-                tbody.innerHTML += renderTable(job, index);
-
-                mobileCards.innerHTML += renderCard(job, index);
-
-            });
-
-            renderDashboard();
-        }
-
-
-        //============================
-        // Status Dashboard
-        //============================
-
-        function renderDashboard() {
-
-            const dashboard = document.getElementById("statusDashboard");
-            dashboard.innerHTML = "";
-
-            STATUSES.forEach(status => {
-
-                const count = jobs.filter(j => j.status === status).length;
-
-                dashboard.innerHTML += `
-                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-blue-600">${ICONS[status]}</span>
-                            <span class="text-2xl font-semibold text-gray-900">${count}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mt-2">${status}</p>
-                    </div>`;
-
-            });
-        }
-
-
-        //============================
-        // Desktop Table
-        //============================
-
-        function renderTable(job, index) {
-            return `
-                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                    <td class="p-3 font-medium text-gray-900">
-                        ${job.company}
-                    </td>
-                    <td class="p-3 text-gray-600">
-                        ${job.jobTitle}
-                    </td>
-                    <td class="p-3">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${statusBadge(job.status)}">
-                            ${job.status}
-                        </span>
-                    </td>
-                    <td class="p-3 text-gray-600">
-                        ${formatDate(job.dateApplied)}
-                    </td>
-                    <td class="p-3 text-gray-600">
-                        ${job.expectedSalary || "-"}
-                    </td>
-                    <td class="p-3 text-gray-600">
-                        ${job.remarks || "-"}
-                    </td>
-                    <td class="p-3 text-gray-600">
-                        ${job.notes || "-"}
-                    </td>
-                    <td class="p-3">
-                        <div class="flex justify-center gap-2">
-                            <button
-                                onclick="editJob(${index})"
-                                class="border border-gray-200 hover:bg-gray-50 text-gray-600 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
-                                Edit
-                            </button>
-                            <button
-                                onclick="deleteJob(${index})"
-                                class="border border-gray-200 hover:bg-red-50 hover:text-red-600 text-gray-600 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
-                                Delete
-                            </button>
-                        </div>
-                    </td>
-                </tr>`;
-        }
-
-
-        //============================
-        // Mobile Card
-        //============================
-
-        function renderCard(job, index) {
-            return `
-                <div class="bg-white rounded-xl shadow-sm p-4 border border-gray-200">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <h2 class="font-semibold text-gray-900">
-                                ${job.company}
-                            </h2>
-                            <p class="text-sm text-gray-500">
-                                ${job.jobTitle}
-                            </p>
-                        </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${statusBadge(job.status)}">
-                            ${job.status}
-                        </span>
-                    </div>
-                    <div class="mt-4 space-y-3">
-                        <div>
-                            <p class="text-xs text-gray-400 uppercase tracking-wide">
-                                Date Applied
-                            </p>
-                            <p class="text-sm text-gray-700">
-                                ${formatDate(job.dateApplied)}
-                            </p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 uppercase tracking-wide">
-                                Expected Salary
-                            </p>
-                            <p class="text-sm text-gray-700">
-                                ${job.expectedSalary || "-"}
-                            </p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 uppercase tracking-wide">
-                                Remarks
-                            </p>
-                            <p class="text-sm text-gray-700">
-                                ${job.remarks || "-"}
-                            </p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-400 uppercase tracking-wide">
-                                Notes
-                            </p>
-                            <p class="text-sm text-gray-700 whitespace-pre-wrap">${job.notes || "-"}</p>
-                        </div>
-
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <button
-                            onclick="editJob(${index})"
-                            class="flex-1 border border-gray-200 hover:bg-gray-50 text-gray-700 py-2 rounded-lg text-sm font-medium transition-colors">
-                            Edit
-                        </button>
-                        <button
-                            onclick="deleteJob(${index})"
-                            class="flex-1 border border-gray-200 hover:bg-red-50 hover:text-red-600 text-gray-700 py-2 rounded-lg text-sm font-medium transition-colors">
-                            Delete
-                        </button>
-                    </div>
-                </div>`;
-        }
-
-
-        //============================
-        // Edit
-        //============================
-
-        function editJob(index) {
-
-            const job = jobs[index];
-
-            document.getElementById("company").value = job.company;
-            document.getElementById("jobTitle").value = job.jobTitle;
-            document.getElementById("status").value = job.status;
-            document.getElementById("remarks").value = job.remarks;
-            document.getElementById("dateApplied").value = job.dateApplied || "";
-            document.getElementById("expectedSalary").value = job.expectedSalary || "";
-            document.getElementById("notes").value = job.notes;
-
-            editIndex = index;
-
-            document.getElementById("company").scrollIntoView({ behavior: "smooth", block: "center" });
-
-        }
-
-
-        //============================
-        // Delete
-        //============================
-
-        function deleteJob(index) {
-
-            if (confirm("Delete this record?")) {
-
-                jobs.splice(index, 1);
-
-                saveLocalStorage();
-
-                render();
-
-            }
-
-        }
-
-
-        //============================
-        // Save LocalStorage
-        //============================
-
-        function saveLocalStorage() {
-
-            localStorage.setItem("jobs", JSON.stringify(jobs));
-
-        }
-
-
-        //============================
-        // Clear Form
-        //============================
-
-        function clearForm() {
-
-            document.getElementById("company").value = "";
-            document.getElementById("jobTitle").value = "";
-            document.getElementById("status").value = "Applied";
-            document.getElementById("remarks").value = "";
-            document.getElementById("dateApplied").value = "";
-            document.getElementById("expectedSalary").value = "";
-            document.getElementById("notes").value = "";
-
-        }
-
-
-        //============================
-        // Badge Color (soft, tinted badges instead of solid colors)
-        //============================
-
-        function formatDate(date) {
-
-            if (!date) {
-                return "-";
-            }
-
-            const parsedDate = new Date(`${date}T00:00:00`);
-
-            if (Number.isNaN(parsedDate.getTime())) {
-                return "-";
-            }
-
-            return parsedDate.toLocaleDateString(undefined, {
-                year: "numeric",
-                month: "short",
-                day: "numeric"
-            });
-
-        }
-
-        function statusBadge(status) {
-
-            switch (status) {
-
-                case "Applied":
-                    return "bg-blue-50 text-blue-700";
-
-                case "Interview":
-                    return "bg-amber-50 text-amber-700";
-
-                case "Exam":
-                    return "bg-purple-50 text-purple-700";
-
-                case "Offer":
-                    return "bg-green-50 text-green-700";
-
-                case "Rejected":
-                    return "bg-red-50 text-red-700";
-
-                default:
-                    return "bg-gray-50 text-gray-700";
-
-            }
-
-        }
-
-
-        render();
-
-    </script>
-
-</body>
-
+  </body>
 </html>

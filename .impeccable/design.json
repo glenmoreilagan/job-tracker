@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T17:21:12.704Z",
+  "title": "Design System: Job Tracker",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "canonical": "#496580",
+        "displayName": "Slate blue",
+        "role": "primary",
+        "tonalRamp": [
+          "hsl(210 24% 15%)",
+          "hsl(210 40% 27%)",
+          "hsl(210 40% 38%)",
+          "hsl(210 40% 50%)",
+          "hsl(210 40% 62%)",
+          "hsl(210 40% 74%)",
+          "hsl(210 22.400000000000002% 86%)",
+          "hsl(210 8% 95%)"
+        ]
+      },
+      "blue": {
+        "canonical": "#36516c",
+        "displayName": "Deep blue",
+        "role": "secondary",
+        "tonalRamp": [
+          "hsl(210 24% 15%)",
+          "hsl(210 40% 27%)",
+          "hsl(210 40% 38%)",
+          "hsl(210 40% 50%)",
+          "hsl(210 40% 62%)",
+          "hsl(210 40% 74%)",
+          "hsl(210 22.400000000000002% 86%)",
+          "hsl(210 8% 95%)"
+        ]
+      },
+      "selected": {
+        "canonical": "#e7eef5",
+        "displayName": "Pale blue",
+        "role": "secondary",
+        "tonalRamp": [
+          "hsl(210 24% 15%)",
+          "hsl(210 40% 27%)",
+          "hsl(210 40% 38%)",
+          "hsl(210 40% 50%)",
+          "hsl(210 40% 62%)",
+          "hsl(210 40% 74%)",
+          "hsl(210 22.400000000000002% 86%)",
+          "hsl(210 8% 95%)"
+        ]
+      },
+      "canvas": {
+        "canonical": "#f7f8fa",
+        "displayName": "Cloud",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(220 9% 15%)",
+          "hsl(220 15% 27%)",
+          "hsl(220 15% 38%)",
+          "hsl(220 15% 50%)",
+          "hsl(220 15% 62%)",
+          "hsl(220 15% 74%)",
+          "hsl(220 8.4% 86%)",
+          "hsl(220 3% 95%)"
+        ]
+      },
+      "paper": {
+        "canonical": "#ffffff",
+        "displayName": "White",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(0 0% 15%)",
+          "hsl(0 0% 27%)",
+          "hsl(0 0% 38%)",
+          "hsl(0 0% 50%)",
+          "hsl(0 0% 62%)",
+          "hsl(0 0% 74%)",
+          "hsl(0 0% 86%)",
+          "hsl(0 0% 95%)"
+        ]
+      },
+      "ink": {
+        "canonical": "#242b36",
+        "displayName": "Charcoal",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(216 9% 15%)",
+          "hsl(216 15% 27%)",
+          "hsl(216 15% 38%)",
+          "hsl(216 15% 50%)",
+          "hsl(216 15% 62%)",
+          "hsl(216 15% 74%)",
+          "hsl(216 8.4% 86%)",
+          "hsl(216 3% 95%)"
+        ]
+      },
+      "muted": {
+        "canonical": "#667085",
+        "displayName": "Slate",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(220 9% 15%)",
+          "hsl(220 15% 27%)",
+          "hsl(220 15% 38%)",
+          "hsl(220 15% 50%)",
+          "hsl(220 15% 62%)",
+          "hsl(220 15% 74%)",
+          "hsl(220 8.4% 86%)",
+          "hsl(220 3% 95%)"
+        ]
+      },
+      "line": {
+        "canonical": "#e4e7ec",
+        "displayName": "Silver",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(217 9% 15%)",
+          "hsl(217 15% 27%)",
+          "hsl(217 15% 38%)",
+          "hsl(217 15% 50%)",
+          "hsl(217 15% 62%)",
+          "hsl(217 15% 74%)",
+          "hsl(217 8.4% 86%)",
+          "hsl(217 3% 95%)"
+        ]
+      },
+      "error": {
+        "canonical": "#98444d",
+        "displayName": "Cranberry",
+        "role": "secondary",
+        "tonalRamp": [
+          "hsl(353 24% 15%)",
+          "hsl(353 40% 27%)",
+          "hsl(353 40% 38%)",
+          "hsl(353 40% 50%)",
+          "hsl(353 40% 62%)",
+          "hsl(353 40% 74%)",
+          "hsl(353 22.400000000000002% 86%)",
+          "hsl(353 8% 95%)"
+        ]
+      },
+      "interview": {
+        "canonical": "#28527f",
+        "displayName": "Denim",
+        "role": "secondary",
+        "tonalRamp": [
+          "hsl(211 24% 15%)",
+          "hsl(211 40% 27%)",
+          "hsl(211 40% 38%)",
+          "hsl(211 40% 50%)",
+          "hsl(211 40% 62%)",
+          "hsl(211 40% 74%)",
+          "hsl(211 22.400000000000002% 86%)",
+          "hsl(211 8% 95%)"
+        ]
+      },
+      "tint": {
+        "canonical": "#e4effb",
+        "displayName": "Ice",
+        "role": "secondary",
+        "tonalRamp": [
+          "hsl(211 24% 15%)",
+          "hsl(211 40% 27%)",
+          "hsl(211 40% 38%)",
+          "hsl(211 40% 50%)",
+          "hsl(211 40% 62%)",
+          "hsl(211 40% 74%)",
+          "hsl(211 22.400000000000002% 86%)",
+          "hsl(211 8% 95%)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Page title",
+        "purpose": "Current view"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text"
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "sheet",
+        "value": "639px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Add application",
+      "kind": "button",
+      "description": "Open the editor.",
+      "refersTo": "add",
+      "html": "<button class=\"ds-add\">Add application</button>",
+      "css": ".ds-add{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#ffffff;background:#496580;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;border:none;font-weight:600}.ds-add:hover,.ds-add:active{background:#36516c}.ds-add:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Filter",
+      "kind": "button",
+      "description": "Choose a filter.",
+      "refersTo": "picker",
+      "html": "<button class=\"ds-picker\">All statuses <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-picker{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#242b36;background:#ffffff;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:0 15px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;height:46px}.ds-picker:hover,.ds-picker:active{background:#eef2f6}.ds-picker:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Search",
+      "kind": "input",
+      "description": "Find an employer.",
+      "refersTo": "search",
+      "html": "<input type=\"search\" class=\"ds-search\" aria-label=\"Search applications\" placeholder=\"Search employer or role\">",
+      "css": ".ds-search{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#242b36;background:#ffffff;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:0 10px;border-radius:11px;cursor:pointer;font-weight:400;font-size:16px;cursor:text}.ds-search:hover,.ds-search:active{background:#fff}.ds-search:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Calendar date",
+      "kind": "button",
+      "description": "Show follow-ups starting on this day.",
+      "refersTo": "day",
+      "html": "<button class=\"ds-day\" aria-pressed=\"true\">Dec 23</button>",
+      "css": ".ds-day{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#36516c;background:#e7eef5;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:6px 0;border-radius:10px;cursor:pointer;width:110px;min-height:46px;font-weight:650;font-size:18px;border:none}.ds-day:hover,.ds-day:active{background:#e7eef5}.ds-day:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Current view",
+      "kind": "nav",
+      "description": "Indicate the active view.",
+      "refersTo": "nav",
+      "html": "<button class=\"ds-nav\" aria-current=\"true\">Follow-ups</button>",
+      "css": ".ds-nav{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#36516c;background:#e7eef5;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-weight:650;border:none}.ds-nav:hover,.ds-nav:active{background:#e7eef5}.ds-nav:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Interview",
+      "kind": "chip",
+      "description": "Show the current stage.",
+      "refersTo": "stage",
+      "html": "<button class=\"ds-stage\">Interview</button>",
+      "css": ".ds-stage{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#28527f;background:#e4effb;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:0 9px;border-radius:12px;cursor:pointer;border:none;font-size:13px;font-weight:600;min-height:25px;min-width:78px}.ds-stage:hover,.ds-stage:active{background:#e4effb}.ds-stage:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    },
+    {
+      "name": "Follow-up card",
+      "kind": "card",
+      "description": "Group an employer with a task.",
+      "refersTo": "card",
+      "html": "<button class=\"ds-card\"><span style=\"background:#e7eef5;color:#36516c;padding:12px;border-radius:11px\">AC</span><span><b style=\"font-size:18px\">Acme</b><br><span style=\"color:#667085\">Designer</span><br>Email recruiter</span><span style=\"background:#e4effb;color:#28527f;border-radius:12px;padding:4px 9px\">Interview</span></button>",
+      "css": ".ds-card{box-sizing:border-box;font:500 15px/1.4 \"Segoe UI\",system-ui,sans-serif;color:#242b36;background:#ffffff;border:1px solid var(--line,#e4e7ec);min-height:44px;padding:15px 10px 15px 18px;border-radius:15px;cursor:pointer;display:flex;gap:14px;align-items:center;text-align:left;flex-wrap:wrap}.ds-card:hover,.ds-card:active{background:#fff}.ds-card:focus-visible{outline:3px solid var(--color-primary,#496580);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The appointment book",
+    "overview": "Each date anchors a group of follow-ups. On wide screens the dates form a left rail. On smaller screens each date sits directly above its cards.\n\nA pale blue selection connects the active view with its filters. White cards keep employer names, roles and next steps together.",
+    "keyCharacteristics": [
+      "Five selectable dates or stage totals",
+      "Date headings with explicit overdue labels",
+      "Initials separated from employer details by a fine rule"
+    ],
+    "rules": [],
+    "dos": [
+      "Do preserve the 44px stage control around its compact badge.",
+      "Do show a 3px focus outline with a 2px offset."
+    ],
+    "donts": [
+      "Don't repeat the applied date in follow-up cards.",
+      "Don't rely on color alone to flag overdue dates."
+    ]
+  }
+}
